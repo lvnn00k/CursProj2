@@ -16,6 +16,72 @@ double Receipt::GetSum() const
 
 void Receipt::AddNewItem()
 {   
+    int input, cont = 1;
+    while (cont) 
+    {
+        cont = 0;
+        std::cout << "1. Существующий товар\n";
+        std::cout << "2. Ввести товар вручную\n"; 
+        std::cout << "Выберите пункт: ";
+        std::cin >> input;
+        switch (input) {
+        case 1:
+            ProductFromArray();
+            break;
+        case 2:
+            NewProduct();
+            break;
+        default:
+            cont = 1; 
+            break;
+        }
+    }
+    
+
+}
+
+void Receipt::NewProduct()
+{
+    int nds = 0, count;
+    double price;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::string name;
+    while (1) 
+    {
+        std::cout << "Название: ";
+        std::getline(std::cin, name);
+        if (name.size() > 0) 
+        {
+            break;
+        }
+        std::cout << "Название товара не может быть пустой строкой.\n";
+    }
+    while (1) 
+    {
+        std::cout << "Цена: ";
+        std::cin >> price;
+        if (price >= 0) 
+        {
+            break;
+        }
+        std::cout << "Цена не может быть меньше 0.\n";
+    } 
+    while (1) 
+    {
+        std::cout << "Количество: ";
+        std::cin >> count;
+        if (count > 0) 
+        {
+            break;
+        }
+        std::cout << "Количесвто не может быть меньше 1.\n";
+    } 
+
+    AppendElementToItemsArray(name, price, nds, count);
+}
+
+void Receipt::ProductFromArray() 
+{
     int number, count;
     while (1) 
     {
@@ -39,10 +105,9 @@ void Receipt::AddNewItem()
     } 
     
     AppendElementToItemsArray(number-1, count);
-
 }
 
-void Receipt::AppendElementToItemsArray(int productId, int count) 
+Receipt& Receipt::operator+=(std::unique_ptr<ReceiptItem> newItem)
 {
     m_arraySize ++;
 
@@ -53,14 +118,27 @@ void Receipt::AppendElementToItemsArray(int productId, int count)
         newItems[i] = std::move(m_items[i]);
     } 
 
-    auto product = WeakAtProduct(productId);
-    auto newItem = std::make_unique<ReceiptItem>(product, count);
-    
     newItems[m_arraySize-1] = std::move(*newItem);
     m_items = std::move(newItems);
+
+    return *this;
 }
 
-std::weak_ptr<Product> Receipt::WeakAtProduct(int i) 
+void Receipt::AppendElementToItemsArray(std::string name, double price, int nds, int count) 
+{
+    auto product = std::make_shared<Product>(name, price, nds);
+    auto newItem = std::make_unique<ReceiptItem>(std::move(product), count);
+    (*this) += std::move(newItem);
+}
+
+void Receipt::AppendElementToItemsArray(int productId, int count) 
+{
+    auto product = WeakAtProduct(productId);
+    auto newItem = std::make_unique<ReceiptItem>(product, count);
+    (*this) += std::move(newItem);
+}
+
+std::shared_ptr<Product> Receipt::WeakAtProduct(int i) 
 {
     auto owner = Products::instance();
     std::shared_ptr<Product> product(owner, &owner.get()[i]);
@@ -110,12 +188,13 @@ void Receipt::RemoveElementFromItemsArray(int index)
 
 }
 
-std::string Receipt::Show()
+void Receipt::Show(std::ostream& out)
 {
     std::string text = "";
     if (IsReceiptEmpty())
     {
-        return text;
+        out << text;
+        return;
     }
 
     for (int i = 0; i < m_arraySize; i++) 
@@ -124,7 +203,7 @@ std::string Receipt::Show()
         text += std::string(item->GetName()) + "\t" + std::to_string(item->GetPrice()) + "*" + std::to_string(item->GetAmount()) + "\t=" + std::to_string(item->GetSum()) +"\n";
         text += "НДС " +  std::to_string(item->GetNDS()) + "%\n";
     }
-    return text;
+    out << text;
 }
 
 void Receipt::Print(std::string text) const

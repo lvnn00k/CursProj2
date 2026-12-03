@@ -7,6 +7,7 @@
 #include "returnreceipt.hpp"
 #include "basereport.hpp"
 #include "report.hpp"
+#include "registry.hpp"
 #include <string>
 #include <iostream>
 #include <memory>

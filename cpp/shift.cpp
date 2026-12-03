@@ -14,14 +14,16 @@ Shift::~Shift()
 
 void Shift::PrintXReport()
 {
-    X_Report report;
+    std::unique_ptr<X_Report> report = std::make_unique<X_Report>();
     int input;
-    std::string text = report.Show(m_receipts, m_arraySize);
+    std::string text = report->Show(m_receipts, m_arraySize);
     std::cout << "Печатать отчет? 1/0: ";
     std::cin >> input;
     if (input) 
     {
-        report.Print(text);
+        report->Print(text);
+        std::unique_ptr<Registry<X_Report>> registry = std::make_unique<Registry<X_Report>>();
+        registry->Add(std::move(report));
     }
 }
 
@@ -63,9 +65,7 @@ void Shift::CreateNewReceipt()
         default:
             return;
     }
-    newReceipt->Binding();
-    text = newReceipt->Show();
-    newReceipt->Print(text);
+    std::cout << *newReceipt;
     AppendReceiptToShift(std::move(newReceipt));
 }
 
@@ -108,6 +108,8 @@ void Shift::AppendReceiptToShift(std::unique_ptr<receipt::BaseReceipt> newReceip
     
     tempArray[m_arraySize-1] = std::move(newReceipt);
     m_receipts = std::move(tempArray);
+    std::unique_ptr<Registry<receipt::BaseReceipt>> registry = std::make_unique<Registry<receipt::BaseReceipt>>();
+    registry->Add(std::move(newReceipt));
 }
 
 }
