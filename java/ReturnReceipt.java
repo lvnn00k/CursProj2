@@ -9,9 +9,23 @@ public final class ReturnReceipt extends BaseReceipt {
     }
 
     @Override 
-    public void show()
+    public String show()
     {
-        System.out.printf("Возврат прихода:\t%f \n", sum);
+        String text = "Возврат прихода:\n\t" + sum + "* 1 = " + sum + "\n";
+        text += "ИТОГО:\t\t" + sum + "\n";
+        return text;
+    }
+
+    @Override 
+    public void print(String text)
+    {
+        System.out.print(text);
+    }
+
+    @Override 
+    public boolean isPrintable() 
+    {
+        return true;
     }
 
     @Override 
