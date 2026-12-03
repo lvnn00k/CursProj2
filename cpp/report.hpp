@@ -1,25 +1,15 @@
 #pragma once
 
 #include "report.hpp"
-
-#include "receipt.hpp"
+#include "basereport.hpp"
 #include <string>
 #include <iostream>
-#include <memory>
 
 namespace shift
 {
-class BaseReport {
-   
-public:
-    BaseReport() = default;
-    void Print(std::unique_ptr<std::unique_ptr<receipt::BaseReceipt>[]>& allReceipts, int array_size) const;
 
-protected:
-    virtual std::string GetName() const = 0;
-};
-
-class X_Report : public BaseReport {
+class X_Report : public BaseReport 
+{
 private:
     inline static int m_count{0}; 
 public:
@@ -39,7 +29,8 @@ public:
     }
 }; 
 
-class Z_Report final : public BaseReport {
+class Z_Report final : public BaseReport 
+{
 public:
     std::string GetName() const override
     {

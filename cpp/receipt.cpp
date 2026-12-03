@@ -3,37 +3,6 @@
 namespace receipt 
 {
 
-BaseReceipt::~BaseReceipt() 
-{
-    std::cout << "~BaseReceipt(): Чек удален" << std::endl;
-}
-
-BaseReceipt::BaseReceipt()
-{
-    std::cout << "BaseReceipt(): Чек создан" << std::endl;
-}
-
-Receipt::~Receipt()
-{
-    std::cout << "~Receipt(): Чек удален" << std::endl;
-}
-
-Receipt::Receipt()
-{
-    std::cout << "Receipt(): Чек создан" << std::endl;
-}
-
-
-ReturnReceipt::ReturnReceipt(double sum)
-    : m_sum { sum }
-{}
-
-void ReturnReceipt::Show()
-{
-    std::cout << "Возврат прихода:\t" << m_sum <<"\n";
-}
-
-
 double Receipt::GetSum() const
 {
     double sum = 0;
@@ -141,19 +110,32 @@ void Receipt::RemoveElementFromItemsArray(int index)
 
 }
 
-void Receipt::Show()
+std::string Receipt::Show()
 {
-    if (IsReceiptEmpty()) 
+    std::string text = "";
+    if (IsReceiptEmpty())
     {
-        return;
+        return text;
     }
 
     for (int i = 0; i < m_arraySize; i++) 
     {
         auto* item = &m_items[i];
-        std::cout << item->GetName() << "\t" << item->GetPrice() << "*" << item->GetAmount() << "\t=" << item->GetSum() <<"\n";
-        std::cout << "НДС " << item->GetNDS() << "%\n";
+        text += std::string(item->GetName()) + "\t" + std::to_string(item->GetPrice()) + "*" + std::to_string(item->GetAmount()) + "\t=" + std::to_string(item->GetSum()) +"\n";
+        text += "НДС " +  std::to_string(item->GetNDS()) + "%\n";
     }
+    return text;
+}
+
+void Receipt::Print(std::string text) const
+{
+    if (IsPrintable()) {
+        std::cout << text << "\n";
+        std::cout << "ИТОГО:\t\t" << std::to_string(GetSum()) <<"\n";
+        return;
+    }
+    std::cout << "Невозможно напечатать чек" <<"\n";
+    
 }
 
 bool Receipt::IsReceiptEmpty()
@@ -161,8 +143,10 @@ bool Receipt::IsReceiptEmpty()
     if (m_arraySize == 0) 
     { 
         std::cout << "Чек пуст" << std::endl;
+        m_printable = false;
         return true;
     }
+    m_printable = true;
     return false;
 }
 

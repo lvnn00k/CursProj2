@@ -9,9 +9,4 @@ Product::Product(std::string name, double price, int nds)
     , m_nds { nds }
 {}
 
-Product::~Product() 
-{
-    std::cout << "Продукт удален" << std::endl;
-}
-
 }

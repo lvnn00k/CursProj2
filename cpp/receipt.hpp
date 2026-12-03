@@ -1,6 +1,7 @@
 #pragma once
 
 #include "receipt.hpp"
+#include "basereceipt.hpp"
 
 #include "receiptitem.hpp"
 #include <iostream>
@@ -8,42 +9,11 @@
 
 namespace receipt 
 {
-
-class BaseReceipt 
-{
-public:
-    BaseReceipt();
-    virtual ~BaseReceipt();
-    virtual void Show() {};
-    virtual double GetSum() const = 0;
-    virtual int GetTypeID() const = 0;
-    virtual void AddNewItem() {};
-    virtual void DeleteItem() {};
-};
-
-class ReturnReceipt final : public BaseReceipt 
+ 
+class Receipt : public BaseReceipt
 {
 private:
-    double m_sum;
-
-public:
-    ReturnReceipt(double sum);
-    void Show() override;
-
-    double GetSum() const override
-    {
-        return m_sum;
-    }
-
-    int GetTypeID() const override
-    {
-        return 0;
-    }
-};
-    
-class Receipt final : public BaseReceipt 
-{
-private:
+    bool m_printable = false;
     size_t m_arraySize = 0;
     std::unique_ptr<ReceiptItem[]> m_items = std::make_unique<ReceiptItem[]>(m_arraySize);
     void RemoveElementFromItemsArray(int index);
@@ -52,15 +22,24 @@ private:
     [[nodiscard]] std::weak_ptr<Product> WeakAtProduct(int i);
 
 public:
-    Receipt();
-    ~Receipt() override;
+    Receipt() = default;
     void AddNewItem() override;
     void DeleteItem()override;
-    void Show() override;
+    std::string Show() override;
+    void Print(std::string text) const override;
     double GetSum() const override; 
     int GetTypeID() const override
     {
         return 1;
+    }
+
+    bool IsPrintable() const override
+    {
+        return m_printable;
+    }
+
+    void Binding() {
+        std::cout << "Basereceipt\n";
     }
 
 }; 
