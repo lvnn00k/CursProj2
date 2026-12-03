@@ -20,7 +20,7 @@ private:
 public:
     Product(std::string name, double price, int nds);
     Product() = default;
-    ~Product();
+    ~Product() = default;
 
     [[nodiscard]] std::string GetName() const
     {

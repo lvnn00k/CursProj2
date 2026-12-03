@@ -5,7 +5,8 @@ namespace shift
 Shift::~Shift() 
 {
     Z_Report z_report;
-    z_report.Print(m_receipts, m_arraySize);
+    std::string text = z_report.Show(m_receipts, m_arraySize);
+    z_report.Print(text);
     X_Report x_report;
     x_report.ResetCount();
     std::cout << "\nСмена закрыта" << std::endl;
@@ -14,12 +15,20 @@ Shift::~Shift()
 void Shift::PrintXReport()
 {
     X_Report report;
-    report.Print(m_receipts, m_arraySize);
+    int input;
+    std::string text = report.Show(m_receipts, m_arraySize);
+    std::cout << "Печатать отчет? 1/0: ";
+    std::cin >> input;
+    if (input) 
+    {
+        report.Print(text);
+    }
 }
 
 void Shift::CreateNewReceipt() 
 {
     int input;
+    std::string text = "";
     std::cout << "1. Чек прихода\n2. Чек возврата\n3. Вернуться назад\nВведите тип создаваемого чека: ";
     std::cin >> input;
     std::unique_ptr<receipt::BaseReceipt> newReceipt;
@@ -31,13 +40,32 @@ void Shift::CreateNewReceipt()
             break;
         case 2: 
             double returnSum;
-            std::cout << "Введите сумму возврата: ";
-            std::cin >> returnSum;
-            newReceipt = std::make_unique<receipt::ReturnReceipt>(returnSum);
+            while (1) 
+            {
+                std::cout << "Введите сумму возврата: ";
+                std::cin >> returnSum;
+                try 
+                {
+                    newReceipt = std::make_unique<receipt::ReturnReceipt>(returnSum);
+                    break;
+                }
+                catch (const receipt::SumLessThanZero& error)
+                {
+                    std::cout << error.what();
+                }
+                catch (const std::exception& error)
+                {
+                    std::cout << "ошибка: " << error.what() << "\n";
+                }
+            }
+            
             break;
         default:
             return;
     }
+    newReceipt->Binding();
+    text = newReceipt->Show();
+    newReceipt->Print(text);
     AppendReceiptToShift(std::move(newReceipt));
 }
 
@@ -48,8 +76,7 @@ void Shift::NewReceiptActions(std::unique_ptr<receipt::BaseReceipt>& receipt)
     do {
         std::cout << "1. Добавить позицию чека\n";
         std::cout << "2. Удалить позицию чека\n"; 
-        std::cout << "3. Вывести все\n";
-        std::cout << "4. Закончить работу с чеком\n";
+        std::cout << "3. Напечатать чек\n";
         std::cout << "Выберите пункт: ";
         std::cin >> input;
         receiptAction = static_cast<ReceiptAction>(input);
@@ -60,9 +87,6 @@ void Shift::NewReceiptActions(std::unique_ptr<receipt::BaseReceipt>& receipt)
         case DeleteItem:
             receipt->DeleteItem();
             break;
-        case Show:
-            receipt->Show();
-            break; 
         case Back:
             std::cout << "\n";
             break;
