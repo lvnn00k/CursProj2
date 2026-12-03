@@ -40,6 +40,32 @@ public final class Receipt extends BaseReceipt {
     @Override 
     public void addNewItem()
     {
+        Scanner scanner = new Scanner(System.in);
+        int input;
+        boolean cont = true;
+        while (cont) 
+        {
+            cont = false;
+            System.out.print("1. Существующий товар\n");
+            System.out.print("2. Ввести товар вручную\n"); 
+            System.out.print("Выберите пункт: ");
+            input = scanner.nextInt();
+            switch (input) {
+            case 1:
+                productFromArray();
+                break;
+            case 2:
+                newProduct();
+                break;
+            default:
+                cont = true; 
+                break;
+            }
+        }
+    }
+
+    private void productFromArray()
+    {
         int number, count;
         Scanner scanner = new Scanner(System.in);
 
@@ -65,6 +91,45 @@ public final class Receipt extends BaseReceipt {
         }
 
         items.add(new ReceiptItem(Products.array.get(number-1), count));
+    }
+
+    private void newProduct()
+    {
+        int nds = 0, count;
+        double price;
+        String name;
+        Scanner scanner = new Scanner(System.in);
+        while(true)
+        {
+            System.out.print("Название: ");
+            name = scanner.nextLine();
+
+            if (name.length() > 0) {
+                break;
+            }
+            System.out.println("Название товара не может быть пустой строкой.");
+        }
+        while(true)
+        {
+            System.out.print("Цена: ");
+            price = scanner.nextInt();
+
+            if (price > 0) {
+                break;
+            }
+            System.out.println("Цена не может быть меньше 0.");
+        }
+        while(true)
+        {
+            System.out.print("Количество: ");
+            count = scanner.nextInt();
+
+            if (count > 0) {
+                break;
+            }
+            System.out.println("Количесвто не может быть меньше 1.");
+        }
+        items.add(new ReceiptItem(new Product(name, price, nds), count));
     }
 
     @Override 
