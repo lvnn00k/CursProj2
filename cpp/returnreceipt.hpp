@@ -18,10 +18,6 @@ public:
     ReturnReceipt(double sum);
     void Print(std::string text) const override;
 
-    void Binding() {
-        std::cout << "Basereceipt\n";
-    }
-
     double GetSum() const override
     {
         return m_sum;
@@ -37,7 +33,8 @@ public:
         return true;
     }
 
-    std::string Show() override;
+    void Show(std::ostream& out) override;
+    friend std::ostream& operator<<(std::ostream& out, ReturnReceipt receipt);
 };
 
 class SumLessThanZero : public std::runtime_error

@@ -3,7 +3,7 @@
 namespace receipt 
 {
     
-ReceiptItem::ReceiptItem(std::weak_ptr<Product> product, int amount) 
+ReceiptItem::ReceiptItem(std::shared_ptr<Product> product, int amount) 
     : m_product { product }
     , m_amount { amount }
     , m_sum { m_amount*GetPrice() }

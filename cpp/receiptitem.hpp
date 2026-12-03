@@ -11,41 +11,29 @@ namespace receipt
 class ReceiptItem 
 {
 private:
-    std::weak_ptr<Product> m_product;
+    std::shared_ptr<Product> m_product;
     int m_amount;
     double m_sum;
 
 public:
     
-    ReceiptItem(std::weak_ptr<Product> product, int amount); 
+    ReceiptItem(std::shared_ptr<Product> product, int amount); 
     ReceiptItem() = default; 
     ~ReceiptItem();
 
     [[nodiscard]] double GetPrice() const
     {
-        if (auto prod = m_product.lock()) 
-        {
-            return prod->GetPrice();
-        }
-        return 0;
+        return m_product->GetPrice();
     }
 
     [[nodiscard]] double GetNDS() const 
     {
-        if (auto prod = m_product.lock()) 
-        {
-            return prod->GetNDS();
-        }
-        return 0;
+        return m_product->GetNDS();
     }
 
     [[nodiscard]] std::string GetName() const 
     {
-        if (auto prod = m_product.lock()) 
-        {
-            return prod->GetName();
-        }
-        return 0;
+        return m_product->GetName();
     }
 
     [[nodiscard]] int GetAmount() const 
