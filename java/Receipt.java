@@ -6,14 +6,35 @@ import java.util.Scanner;
 
 public final class Receipt extends BaseReceipt {
     private List<ReceiptItem> items = new ArrayList<>();
+    private boolean printable = false; 
 
     private boolean isReceiptEmpty() 
     {
         if (items.isEmpty()) {
             System.out.println("Чек пуст");
+            printable = false;
             return true;
         }
+        printable = true;
         return false;
+    }
+
+    @Override 
+    public boolean isPrintable() 
+    {
+        return printable;
+    }
+
+    @Override 
+    public void print(String text)
+    {
+        if (isPrintable()) 
+        {
+            System.out.print(text);
+            System.out.printf("ИТОГО:\t\t%f\n", getSum());
+            return;
+        }
+        System.out.println("Невозможно напечатать чек");
     }
 
     @Override 
@@ -76,15 +97,17 @@ public final class Receipt extends BaseReceipt {
     }
         
     @Override 
-    public void show()
+    public String show()
     {
-        if (isReceiptEmpty()) return;
+        String text = "";
+        if (isReceiptEmpty()) return text;
 
         for (ReceiptItem item : items) 
         {
-            System.out.println(item);
-            System.out.printf("НДС %f \n", item.getNds());
+            text += item + "\n";
+            text += "НДС " + item.getNds() + "\n";;
         }
+        return text;
     }
 
     @Override 

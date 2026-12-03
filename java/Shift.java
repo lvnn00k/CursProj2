@@ -8,7 +8,7 @@ import receipt.*;
 class Shift implements AutoCloseable {
 
     public enum ReceiptAction {
-        AddItem, DeleteItem, Show, Back;
+        AddItem, DeleteItem, Back;
     }
 
     private List<BaseReceipt> receipts = new ArrayList<>();
@@ -16,6 +16,7 @@ class Shift implements AutoCloseable {
     public void createNewReceipt()
     {
         int input;
+        String text = "";
         BaseReceipt newReceipt;
         System.out.print("1. Чек прихода\n2. Чек возврата\n3. Вернуться назад\nВведите тип создаваемого чека: ");
         Scanner scanner = new Scanner(System.in);
@@ -37,6 +38,8 @@ class Shift implements AutoCloseable {
             default:
                 return;
         }
+        text = newReceipt.show();
+        newReceipt.print(text);
         receipts.add(newReceipt);
     }
 
@@ -45,7 +48,7 @@ class Shift implements AutoCloseable {
         int input;
         ReceiptAction receiptAction;
         do {
-            System.out.print("1. Добавить позицию чека\n2. Удалить позицию чека\n3. Вывести все\n4. Закончить работу с чеком\nВыберите пункт: ");
+            System.out.print("1. Добавить позицию чека\n2. Удалить позицию чека\n3. Напечатать чек\nВыберите пункт: ");
             Scanner scanner = new Scanner(System.in);
             receiptAction = ReceiptAction.values()[scanner.nextInt()-1];
             switch(receiptAction) {
@@ -54,9 +57,6 @@ class Shift implements AutoCloseable {
                     break;
                 case DeleteItem:
                     receipt.deleteItem();
-                    break;
-                case Show:
-                    receipt.show();
                     break;
                 case Back:
                     System.out.print("\n");
@@ -67,15 +67,24 @@ class Shift implements AutoCloseable {
 
     public void printXReport()
     {
+        Scanner scanner = new Scanner(System.in);
         X_Report report = new X_Report();
-        report.print(receipts);
+        String text = report.show(receipts);
+        System.out.print("Печатать отчет? 1/0: ");
+        boolean input = (scanner.nextInt() != 0);
+        if (input)
+        {
+            report.print(text);
+        }
+        
     }
 
     @Override
     public void close() 
     {
         Z_Report z_Report = new Z_Report();
-        z_Report.print(receipts);
+        String text = z_Report.show(receipts);
+        z_Report.print(text);
         X_Report.resetCount();
         System.out.println("\nСмена закрыта\n");
     }
