@@ -8,6 +8,7 @@
 #include "basereport.hpp"
 #include "iprintable.hpp"
 #include <string>
+#include <algorithm>
 #include <iostream>
 #include <memory>
 
@@ -18,33 +19,32 @@ template <typename T>
 class Registry 
 {
 private:
-    int m_arraySize = 0;
-    std::unique_ptr<std::unique_ptr<T>[]> m_items = std::make_unique<std::unique_ptr<T>[]>(m_arraySize);
+    inline static std::vector<std::unique_ptr<T>> m_items;
 
 public:
-    Registry() = default;
-    void Add(std::unique_ptr<T> newItem)
+    Registry() = delete;
+    static std::vector<std::unique_ptr<T>>& GetArray()
     {
-        m_arraySize ++;
-
-        std::unique_ptr<std::unique_ptr<T>[]> newItems = std::make_unique<std::unique_ptr<T>[]>(m_arraySize);
-
-        for (int i = 0; i < m_arraySize-1; i++)
-        {
-            newItems[i] = std::move(m_items[i]);
-        } 
-
-        newItems[m_arraySize-1] = std::move(newItem);
-        m_items = std::move(newItems);
+        return m_items;
+    }
+    
+    static void Add(std::unique_ptr<T> newItem)
+    {
+        m_items.push_back(std::move(newItem));
 
     }
-    T GetByID(int id)
+
+    static void PrintAllData()
     {
-        if (id >= m_arraySize || id < 0)
+        std::ranges::sort(m_items, [](const auto& a, const auto& b) {
+            return a->TypeName() < b->TypeName();
+        });
+        for (auto& item : m_items)
         {
-            return nullptr;
+            std::cout << *item;
+            std::cout << "\n--------------------------------------\n";
         }
-        return *m_items[id];
     }
 };
+
 }

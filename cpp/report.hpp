@@ -27,6 +27,7 @@ public:
     {
         return std::string("X-отчет\t№") + std::to_string(GetCount()) + "\n";
     }
+
 }; 
 
 class Z_Report final : public BaseReport 
@@ -36,6 +37,7 @@ public:
     {
         return "Z-отчет\n";
     }
+
 };
 
 }

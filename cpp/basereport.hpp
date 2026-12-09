@@ -3,22 +3,23 @@
 #include "basereport.hpp"
 
 #include "receipt.hpp"
+#include "returnreceipt.hpp"
 #include "iprintable.hpp"
+#include "registry.hpp"
+#include <ranges>
 #include <iostream>
 #include <memory>
 
 namespace shift
 {
 class BaseReport : public IPrintable 
-{
-   
+{ 
 public:
     BaseReport() = default;
-    std::string Show(std::unique_ptr<std::unique_ptr<receipt::BaseReceipt>[]>& allReceipts, int array_size) const;
-    void Print(std::string text) const override;
-    bool IsPrintable() const override 
+    void Print(std::ostream& out) const override;
+    std::string TypeName() const override 
     {
-        return true;
+        return "Report";
     }
 
 protected:

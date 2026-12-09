@@ -5,8 +5,7 @@ namespace shift
 Shift::~Shift() 
 {
     Z_Report z_report;
-    std::string text = z_report.Show(m_receipts, m_arraySize);
-    z_report.Print(text);
+    std::cout << z_report;
     X_Report x_report;
     x_report.ResetCount();
     std::cout << "\nСмена закрыта" << std::endl;
@@ -14,62 +13,38 @@ Shift::~Shift()
 
 void Shift::PrintXReport()
 {
-    std::unique_ptr<X_Report> report = std::make_unique<X_Report>();
-    int input;
-    std::string text = report->Show(m_receipts, m_arraySize);
-    std::cout << "Печатать отчет? 1/0: ";
-    std::cin >> input;
-    if (input) 
-    {
-        report->Print(text);
-        std::unique_ptr<Registry<X_Report>> registry = std::make_unique<Registry<X_Report>>();
-        registry->Add(std::move(report));
-    }
+    std::unique_ptr<X_Report> x_report = std::make_unique<X_Report>();
+    std::cout << *x_report;
+    Registry<IPrintable>::Add(std::move(x_report));
 }
 
 void Shift::CreateNewReceipt() 
 {
     int input;
-    std::string text = "";
     std::cout << "1. Чек прихода\n2. Чек возврата\n3. Вернуться назад\nВведите тип создаваемого чека: ";
     std::cin >> input;
-    std::unique_ptr<receipt::BaseReceipt> newReceipt;
     switch(input) 
     {
         case 1:
-            newReceipt = std::make_unique<receipt::Receipt>();
-            NewReceiptActions(newReceipt);
+            HandleNewReceipt();
             break;
         case 2: 
-            double returnSum;
-            while (1) 
-            {
-                std::cout << "Введите сумму возврата: ";
-                std::cin >> returnSum;
-                try 
-                {
-                    newReceipt = std::make_unique<receipt::ReturnReceipt>(returnSum);
-                    break;
-                }
-                catch (const receipt::SumLessThanZero& error)
-                {
-                    std::cout << error.what();
-                }
-                catch (const std::exception& error)
-                {
-                    std::cout << "ошибка: " << error.what() << "\n";
-                }
-            }
-            
+            HandleNewReturnReceipt();
             break;
         default:
             return;
-    }
-    std::cout << *newReceipt;
-    AppendReceiptToShift(std::move(newReceipt));
+    }    
 }
 
-void Shift::NewReceiptActions(std::unique_ptr<receipt::BaseReceipt>& receipt) 
+void Shift::HandleNewReceipt() 
+{
+    std::unique_ptr<receipt::Receipt> newReceipt = std::make_unique<receipt::Receipt>();
+    NewReceiptActions(newReceipt);
+    std::cout << *newReceipt;
+    Registry<IPrintable>::Add(std::move(newReceipt));
+}
+
+void Shift::NewReceiptActions(std::unique_ptr<receipt::Receipt>& receipt) 
 {
     int input;
     ReceiptAction receiptAction;
@@ -95,21 +70,31 @@ void Shift::NewReceiptActions(std::unique_ptr<receipt::BaseReceipt>& receipt)
 
 }
 
-void Shift::AppendReceiptToShift(std::unique_ptr<receipt::BaseReceipt> newReceipt) 
+void Shift::HandleNewReturnReceipt()
 {
-    m_arraySize ++;
-
-    std::unique_ptr<std::unique_ptr<receipt::BaseReceipt>[]> tempArray = std::make_unique<std::unique_ptr<receipt::BaseReceipt>[]>(m_arraySize);
-
-    for (int i = 0; i < m_arraySize-1; i++)
+    double returnSum;
+    while (1) 
     {
-        tempArray[i] = std::move(m_receipts[i]);
-    } 
-    
-    tempArray[m_arraySize-1] = std::move(newReceipt);
-    m_receipts = std::move(tempArray);
-    std::unique_ptr<Registry<receipt::BaseReceipt>> registry = std::make_unique<Registry<receipt::BaseReceipt>>();
-    registry->Add(std::move(newReceipt));
+        std::cout << "Введите сумму возврата: ";
+        std::cin >> returnSum;
+        try 
+        {
+            std::unique_ptr<receipt::ReturnReceipt> newReturnReceipt = std::make_unique<receipt::ReturnReceipt>(returnSum);
+            std::cout << *newReturnReceipt;
+            Registry<IPrintable>::Add(std::move(newReturnReceipt));
+            break;
+        }
+        catch (const receipt::SumLessThanZero& error)
+        {
+            std::cout << error.what();
+        }
+        catch (const std::exception& error)
+        {
+            std::cout << "ошибка: " << error.what() << "\n";
+        }
+    }
 }
+
+
 
 }
