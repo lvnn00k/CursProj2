@@ -17,10 +17,8 @@ void ReturnReceipt::Print(std::string text) const
     std::cout << text;
 }
 
-std::string ReturnReceipt::Show() 
+void ReturnReceipt::Show(std::ostream& out) 
 {
-    std::string text = "Возврат прихода:\n\t" + std::to_string(m_sum) + "* 1 = " + std::to_string(m_sum) + "\n";
-    text += "ИТОГО:\t\t" + std::to_string(m_sum) + "\n";
-    return text;
+    out << "Возврат прихода:\n\t" << m_sum << "* 1 = " << m_sum << "\n" << "ИТОГО:\t\t" << m_sum << "\n";
 }
 }
