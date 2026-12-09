@@ -1,9 +1,9 @@
 Левина В.К группа ПИ-53
 Тема: Проектирование автоматизированного рабочего место кассира-операциониста
 
-# Лабораторная работа №5
+# Лабораторная работа №6
 ## Сборка и запуск С++
-    g++ main.cpp product.cpp receipt.cpp receiptitem.cpp shift.cpp basereceipt.cpp returnreceipt.cpp basereport.cpp -o app
+    g++ main.cpp product.cpp receipt.cpp receiptitem.cpp shift.cpp returnreceipt.cpp basereport.cpp basereceipt.cpp -o app
     ./app
 ## Сборка и запуск Java
     javac -d out java/*.java
