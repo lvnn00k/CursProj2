@@ -4,8 +4,9 @@
 
 
 #include "receipt.hpp"
+#include "returnreceipt.hpp"
+#include "basereport.hpp"
 #include "report.hpp"
-#include <vector>
 #include <string>
 #include <iostream>
 #include <memory>
@@ -15,9 +16,8 @@ namespace shift
 
 enum ReceiptAction {
     AddItem       = 1, 
-    DeleteItem    = 2, 
-    Show          = 3, 
-    Back = 4
+    DeleteItem    = 2,  
+    Back = 3
 };
 
 class Shift 
