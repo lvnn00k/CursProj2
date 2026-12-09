@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import receipt.*;
 
-public abstract class BaseReport {
+public abstract class BaseReport implements Printable {
 
-    public void print(List<BaseReceipt> allReceipts)
+    public String show(List<BaseReceipt> allReceipts)
     {
-        System.out.println(getName());
+        String text = getName();
         int receiptCount = 0;
         int returnReceiptCount = 0;
         double receiptsSum = 0;
@@ -27,11 +27,24 @@ public abstract class BaseReport {
             }
         }
 
-        System.out.printf("Приход в кассу:\t%f \n", receiptsSum);
-        System.out.printf("Чеков: %d \n", receiptCount);
-        System.out.printf("Возраты:\t%f \n", returnReceiptsSum);
-        System.out.printf("Чеков: %d \n", returnReceiptCount);
-        System.out.printf("ИТОГ:\t%f \n", receiptsSum-returnReceiptsSum);
+        text += "Приход в кассу:\t" + receiptsSum + "\n";
+        text += "Чеков: " + receiptCount + "\n";
+        text += "Возраты:\t" + returnReceiptsSum + "\n";
+        text += "Чеков: " + returnReceiptCount + "\n";
+        text += "ИТОГ:\t" + (receiptsSum-returnReceiptsSum) + "\n";
+        return text;
+    }
+
+    @Override 
+    public void print(String text)
+    {
+        System.out.print(text);
+    }
+    
+    @Override 
+    public boolean isPrintable()
+    {
+        return true;
     }
 
     protected abstract String getName();
