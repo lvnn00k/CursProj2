@@ -8,8 +8,14 @@ namespace shift
 class IPrintable
 {
 public:
-    virtual void Print(std::string text) const = 0;
-    virtual bool IsPrintable() const = 0;
+    virtual ~IPrintable() = default;
+    virtual void Print(std::ostream& out) const = 0;
+    virtual std::string TypeName() const = 0;
 };
+
+inline std::ostream& operator<<(std::ostream& out, IPrintable& item) {
+    item.Print(out);     
+    return out;
+}
 
 }

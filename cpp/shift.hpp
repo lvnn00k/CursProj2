@@ -31,10 +31,9 @@ public:
     void PrintXReport();
 
 private:
-    int m_arraySize = 0;
-    std::unique_ptr<std::unique_ptr<receipt::BaseReceipt>[]> m_receipts = std::make_unique<std::unique_ptr<receipt::BaseReceipt>[]>(m_arraySize);
-    void AppendReceiptToShift(std::unique_ptr<receipt::BaseReceipt> newReceipt);
-    void NewReceiptActions(std::unique_ptr<receipt::BaseReceipt>& receipt); 
+    void NewReceiptActions(std::unique_ptr<receipt::Receipt>& receipt); 
+    void HandleNewReceipt();
+    void HandleNewReturnReceipt();
 };
 
 }
