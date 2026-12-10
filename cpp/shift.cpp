@@ -5,6 +5,7 @@ namespace shift
 Shift::~Shift() 
 {
     Z_Report z_report;
+    z_report.MakeText();
     std::cout << z_report;
     X_Report x_report;
     x_report.ResetCount();
