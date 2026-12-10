@@ -64,6 +64,7 @@ class Shift implements AutoCloseable {
     public void printXReport()
     {
         X_Report report = new X_Report();
+        report.makeText();
         report.print();
         Registry.add(report);
         
@@ -73,6 +74,7 @@ class Shift implements AutoCloseable {
     public void close() 
     {
         Z_Report z_Report = new Z_Report();
+        z_Report.makeText();
         z_Report.print();
         X_Report.resetCount();
         System.out.println("\nСмена закрыта\n");

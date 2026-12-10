@@ -6,7 +6,7 @@ import java.util.function.Predicate;
 import receipt.*;
 
 public abstract class BaseReport implements Printable {
-
+    protected  String reportText;
     @Override
     public String typeName()
     {
@@ -14,6 +14,11 @@ public abstract class BaseReport implements Printable {
     }
     @Override
     public void print()
+    {
+        System.out.print(reportText);
+    }
+    
+    public void makeText()
     {
         String text = getName();
         var array = Registry.getArray();
@@ -53,7 +58,7 @@ public abstract class BaseReport implements Printable {
         text += "Возраты:\t" + returnReceiptsSum + "\n";
         text += "Чеков: " + returnReceiptCount + "\n";
         text += "ИТОГ:\t" + (receiptsSum-returnReceiptsSum) + "\n";
-        System.out.print(text);
+        reportText = text;
     }
 
     protected abstract String getName();
