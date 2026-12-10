@@ -7,7 +7,7 @@ import  receipt.*;
 class Main {
 
     public enum ShiftActions {
-        CreateReceipt, PrintReport, Back;
+        CreateReceipt, PrintReport, PrintAll, Back;
     }
 
     public enum Action {
@@ -19,7 +19,7 @@ class Main {
         ShiftActions shiftActions;
         if (shift == null ) shift = new Shift();
         do {
-            System.out.print("1. Создать новый чек\n2. X-отчет\n3. Вернуться к смене\nВыберите пункт: ");
+            System.out.print("1. Создать новый чек\n2. X-отчет\n3. Напечать все документы смены\n4. Вернуться к смене\nВыберите пункт: ");
             shiftActions = ShiftActions.values()[scanner.nextInt()-1];
             switch(shiftActions) {
                 case CreateReceipt:
@@ -28,6 +28,8 @@ class Main {
                 case PrintReport:
                     shift.printXReport();
                     break;
+                case PrintAll:
+                    Registry.printAllData();
                 case Back:
                     System.out.print("\n");
                     break;

@@ -3,21 +3,28 @@ package shift;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Comparator;
 
-public final class Registry<T extends Printable> {
-    public final List<T> items = new ArrayList<>();
+public final class Registry {
+    private static final List<Printable> items = new ArrayList<>();;
 
-    public void add(T newItems)
+    public static void add(Printable newItems)
     {
        items.add(newItems); 
     }
 
-    public T getByID(int id)
+    public static List<Printable> getArray()
     {
-         if (id >= items.size() || id < 0)
+        return items;
+    }
+
+    public static void printAllData()
+    {
+        items.sort(Comparator.comparing(Printable::typeName));
+        for (var item : items)
         {
-            return null;
+            System.out.println("-------------------------------");
+            item.print();
         }
-        return items.get(id);
     }
 }
