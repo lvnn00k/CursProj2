@@ -11,13 +11,10 @@ class Shift implements AutoCloseable {
         AddItem, DeleteItem, Back;
     }
 
-    private List<BaseReceipt> receipts = new ArrayList<>();
-
     public void createNewReceipt()
     {
         int input;
         String text = "";
-        BaseReceipt newReceipt;
         System.out.print("1. Чек прихода\n2. Чек возврата\n3. Вернуться назад\nВведите тип создаваемого чека: ");
         Scanner scanner = new Scanner(System.in);
         input = scanner.nextInt();
@@ -26,21 +23,20 @@ class Shift implements AutoCloseable {
             case 1:
                 Receipt receipt = new Receipt();
                 newReceiptActions(receipt);
-                newReceipt = receipt;
+                receipt.print();
+                Registry.add(receipt);
                 break;
             case 2:
                 double returnSum;
                 System.out.print("Введите сумму возврата: ");
                 returnSum = scanner.nextDouble();
                 ReturnReceipt returnReceipt = new ReturnReceipt(returnSum);
-                newReceipt = returnReceipt;
+                returnReceipt.print();
+                Registry.add(returnReceipt);
                 break;
             default:
                 return;
         }
-        text = newReceipt.show();
-        newReceipt.print(text);
-        receipts.add(newReceipt);
     }
 
     private void newReceiptActions(Receipt receipt)
@@ -67,15 +63,9 @@ class Shift implements AutoCloseable {
 
     public void printXReport()
     {
-        Scanner scanner = new Scanner(System.in);
         X_Report report = new X_Report();
-        String text = report.show(receipts);
-        System.out.print("Печатать отчет? 1/0: ");
-        boolean input = (scanner.nextInt() != 0);
-        if (input)
-        {
-            report.print(text);
-        }
+        report.print();
+        Registry.add(report);
         
     }
 
@@ -83,8 +73,7 @@ class Shift implements AutoCloseable {
     public void close() 
     {
         Z_Report z_Report = new Z_Report();
-        String text = z_Report.show(receipts);
-        z_Report.print(text);
+        z_Report.print();
         X_Report.resetCount();
         System.out.println("\nСмена закрыта\n");
     }
