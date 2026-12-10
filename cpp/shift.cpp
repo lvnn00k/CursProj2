@@ -14,6 +14,7 @@ Shift::~Shift()
 void Shift::PrintXReport()
 {
     std::unique_ptr<X_Report> x_report = std::make_unique<X_Report>();
+    x_report->MakeText();
     std::cout << *x_report;
     Registry<IPrintable>::Add(std::move(x_report));
 }

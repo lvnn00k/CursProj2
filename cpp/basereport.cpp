@@ -5,6 +5,11 @@ namespace shift
 
 void BaseReport::Print(std::ostream& out) const
 {
+    out << m_text;
+}
+
+void BaseReport::MakeText()
+{
     std::string text = GetName();
     int receiptCount = 0;
     int returnReceiptCount = 0;
@@ -37,7 +42,8 @@ void BaseReport::Print(std::ostream& out) const
     text += "Чеков: " + std::to_string(returnReceiptCount) +"\n";
     text += "ИТОГ:\t" + std::to_string(receiptsSum-returnReceiptsSum) + "\n";
 
-    out << text;
+    m_text = std::move(text);
+    
 }
 
 }

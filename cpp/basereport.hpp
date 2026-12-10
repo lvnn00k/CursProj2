@@ -21,8 +21,11 @@ public:
     {
         return "Report";
     }
+    void MakeText();
 
 protected:
+    std::string m_text;
     virtual std::string GetName() const = 0;
+    
 };
 }
