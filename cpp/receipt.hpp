@@ -24,7 +24,7 @@ private:
 public:
     Receipt() = default;
     void AddNewItem() override;
-    void DeleteItem()override;
+    void DeleteItem() override;
     void Print(std::ostream& out) const override;
     double GetSum() const override; 
 

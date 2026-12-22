@@ -23,7 +23,7 @@ public:
     }
     void MakeText();
 
-protected:
+private:
     std::string m_text;
     virtual std::string GetName() const = 0;
     
