@@ -3,38 +3,39 @@ package receipt;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import shift.Printable;
 
-public final class Receipt extends BaseReceipt {
+public final class Receipt extends BaseReceipt implements Printable {
     private List<ReceiptItem> items = new ArrayList<>();
-    private boolean printable = false; 
 
     private boolean isReceiptEmpty() 
     {
         if (items.isEmpty()) {
             System.out.println("Чек пуст");
-            printable = false;
             return true;
         }
-        printable = true;
         return false;
     }
 
     @Override 
-    public boolean isPrintable() 
+    public void print()
     {
-        return printable;
-    }
-
-    @Override 
-    public void print(String text)
-    {
-        if (isPrintable()) 
+        if (isReceiptEmpty())
         {
-            System.out.print(text);
-            System.out.printf("ИТОГО:\t\t%f\n", getSum());
+            System.out.println("Невозможно напечатать чек");
             return;
         }
-        System.out.println("Невозможно напечатать чек");
+        String text = "";
+
+        for (ReceiptItem item : items) 
+        {
+            text += item + "\n";
+            text += "НДС " + item.getNds() + "\n";;
+        }
+
+        System.out.print(text);
+        System.out.printf("ИТОГО:\t\t%f\n", getSum());
+        
     }
 
     @Override 
@@ -66,69 +67,17 @@ public final class Receipt extends BaseReceipt {
 
     private void productFromArray()
     {
-        int number, count;
-        Scanner scanner = new Scanner(System.in);
-
-        while(true) 
-        {
-            System.out.print("Укажите номер товара: ");
-            number = scanner.nextInt();
-
-            if (number > 0 && number <= Products.array.size()) {
-                break;
-            }
-            System.out.println("Такого товара не существует.");
-        }
-        while(true)
-        {
-            System.out.print("Количество: ");
-            count = scanner.nextInt();
-
-            if (count > 0) {
-                break;
-            }
-            System.out.println("Количесвто не может быть меньше 1.");
-        }
-
+        int number = ConsoleInput.getData("Укажите номер товара", "Такого товара не существует.", Integer::parseInt, x -> x > 0 && x <= Products.array.size());
+        int count = ConsoleInput.getData("Количество", "Количесвто не может быть меньше 1.", Integer::parseInt, x -> x > 0);
         items.add(new ReceiptItem(Products.array.get(number-1), count));
     }
 
     private void newProduct()
     {
-        int nds = 0, count;
-        double price;
-        String name;
-        Scanner scanner = new Scanner(System.in);
-        while(true)
-        {
-            System.out.print("Название: ");
-            name = scanner.nextLine();
-
-            if (name.length() > 0) {
-                break;
-            }
-            System.out.println("Название товара не может быть пустой строкой.");
-        }
-        while(true)
-        {
-            System.out.print("Цена: ");
-            price = scanner.nextInt();
-
-            if (price > 0) {
-                break;
-            }
-            System.out.println("Цена не может быть меньше 0.");
-        }
-        while(true)
-        {
-            System.out.print("Количество: ");
-            count = scanner.nextInt();
-
-            if (count > 0) {
-                break;
-            }
-            System.out.println("Количесвто не может быть меньше 1.");
-        }
+        int nds = 0;
+        String name = ConsoleInput.getData("Название", "Название товара не может быть пустой строкой.", s -> s, s -> !s.isEmpty());
+        double price = ConsoleInput.getData("Цена", "Цена не может быть меньше 0.", Double::parseDouble, x -> x > 0);
+        int count = ConsoleInput.getData("Количество", "Количесвто не может быть меньше 1.", Integer::parseInt, x -> x > 0);
         items.add(new ReceiptItem(new Product(name, price, nds), count));
     }
 
@@ -137,43 +86,18 @@ public final class Receipt extends BaseReceipt {
     {
         if (isReceiptEmpty()) return;
 
-        Scanner scanner = new Scanner(System.in);
-        int number;
-        while(true)
-        {
-            System.out.print("Введите номер который хотите удалить: ");
-            number = scanner.nextInt();
-
-            if (number > 0 && number <= items.size()) {
-                break;
-            }
-            System.out.println("Позиции с таким номером нет.");
-        }
-
+        int number = ConsoleInput.getData("Введите номер который хотите удалить", "Позиции с таким номером нет.", Integer::parseInt, x -> x > 0 && x <= this.items.size());
         ReceiptItem item = items.remove(number-1);
         item.close();
 
     }
 
     @Override 
-    public int getTypeID() 
+    public String typeName() 
     {
-        return 1;
+        return "Receipt";
     }
         
-    @Override 
-    public String show()
-    {
-        String text = "";
-        if (isReceiptEmpty()) return text;
-
-        for (ReceiptItem item : items) 
-        {
-            text += item + "\n";
-            text += "НДС " + item.getNds() + "\n";;
-        }
-        return text;
-    }
 
     @Override 
     public double getSum()

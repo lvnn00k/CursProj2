@@ -1,6 +1,7 @@
 package receipt;
+import shift.Printable;
 
-public final class ReturnReceipt extends BaseReceipt {
+public final class ReturnReceipt extends BaseReceipt implements Printable {
     private double sum;
 
     public ReturnReceipt(double receiptSum)
@@ -9,23 +10,11 @@ public final class ReturnReceipt extends BaseReceipt {
     }
 
     @Override 
-    public String show()
+    public void print()
     {
         String text = "Возврат прихода:\n\t" + sum + "* 1 = " + sum + "\n";
         text += "ИТОГО:\t\t" + sum + "\n";
-        return text;
-    }
-
-    @Override 
-    public void print(String text)
-    {
         System.out.print(text);
-    }
-
-    @Override 
-    public boolean isPrintable() 
-    {
-        return true;
     }
 
     @Override 
@@ -35,9 +24,9 @@ public final class ReturnReceipt extends BaseReceipt {
     }
 
     @Override 
-    public int getTypeID()
+    public String typeName()
     {
-        return 0;
+        return "ReceiptReturn";
     }
 
     @Override 
