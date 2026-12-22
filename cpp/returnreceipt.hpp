@@ -2,39 +2,32 @@
 
 #include "returnreceipt.hpp"
 #include "basereceipt.hpp"
-
+#include "iprintable.hpp"
 #include <iostream>
 #include <memory>
 
 namespace receipt 
 {
 
-class ReturnReceipt final : public BaseReceipt  
+class ReturnReceipt final : public BaseReceipt, public shift::IPrintable   
 {
 private:
     double m_sum;
 
 public:
     ReturnReceipt(double sum);
-    void Print(std::string text) const override;
 
     double GetSum() const override
     {
         return m_sum;
     }
 
-    int GetTypeID() const override
+    std::string TypeName() const override 
     {
-        return 0;
+        return "ReceiptReturn";
     }
 
-    bool IsPrintable() const override
-    {
-        return true;
-    }
-
-    void Show(std::ostream& out) override;
-    friend std::ostream& operator<<(std::ostream& out, ReturnReceipt receipt);
+    void Print(std::ostream& out) const override;
 };
 
 class SumLessThanZero : public std::runtime_error

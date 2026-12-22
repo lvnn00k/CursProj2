@@ -42,15 +42,15 @@ public:
 class Products
 {
 public:
-    static std::shared_ptr<Product[]> instance() {
-        static std::shared_ptr<Product[]> products = [] {
-            auto p = std::make_shared<Product[]>(3);
-            p[0] = Product("one", 100.00, 22); 
-            p[1] = Product("two", 200.00, 0);
-            p[2] = Product("three", 300.00, 22);
-            return p;
+    static std::vector<std::shared_ptr<Product>>& instance() {
+        static std::vector<std::shared_ptr<Product>> products = [] {
+            std::vector<std::shared_ptr<Product>> v;
+            v.push_back(std::make_shared<Product>("one", 100.00, 22));
+            v.push_back(std::make_shared<Product>("two", 200.00, 0));
+            v.push_back(std::make_shared<Product>("three", 300.00, 22));
+            return v;
         }();
-
+        
         return products;
     }
     Products() = delete;

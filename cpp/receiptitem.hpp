@@ -19,7 +19,7 @@ public:
     
     ReceiptItem(std::shared_ptr<Product> product, int amount); 
     ReceiptItem() = default; 
-    ~ReceiptItem();
+    ~ReceiptItem() = default;
 
     [[nodiscard]] double GetPrice() const
     {

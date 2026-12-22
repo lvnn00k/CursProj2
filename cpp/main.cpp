@@ -7,7 +7,8 @@ enum ShiftActions
 {
     CreateReceipt = 1, 
     PrintReport = 2, 
-    BackTo = 3
+    PrintAll = 3,
+    BackTo = 4
 };
 
 enum Action 
@@ -28,7 +29,8 @@ void ShiftSwitch(std::unique_ptr<Shift>& shift)
     do {
         std::cout << "1. Создать новый чек\n"; 
         std::cout << "2. X-отчет\n";
-        std::cout << "3. Вернуться к смене\n";
+        std::cout << "3. Напечать все документы смены\n";
+        std::cout << "4. Вернуться к смене\n";
         std::cout << "Выберите пункт: ";
         std::cin >> input;
         shiftActions = static_cast<ShiftActions>(input);
@@ -39,6 +41,8 @@ void ShiftSwitch(std::unique_ptr<Shift>& shift)
         case PrintReport:
             shift->PrintXReport();
             break;
+        case PrintAll:
+            Registry<IPrintable>::PrintAllData();
         case BackTo:
             std::cout << "\n";
             break;

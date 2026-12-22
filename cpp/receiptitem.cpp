@@ -9,9 +9,4 @@ ReceiptItem::ReceiptItem(std::shared_ptr<Product> product, int amount)
     , m_sum { m_amount*GetPrice() }
 {}
 
-ReceiptItem::~ReceiptItem() 
-{   
-    std::cout << "Позиция чека удалена" << std::endl;
-}
-
 }
