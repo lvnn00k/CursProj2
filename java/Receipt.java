@@ -67,6 +67,14 @@ public final class Receipt extends BaseReceipt implements Printable {
 
     private void productFromArray()
     {
+        List<Product> products = Products.array;
+        System.out.println("Список товаров: ");
+        int i = 1;
+        for (Product item : products) 
+        {
+            System.out.println("  " + i + ") " + item);
+            i++;
+        }
         int number = ConsoleInput.getData("Укажите номер товара", "Такого товара не существует.", Integer::parseInt, x -> x > 0 && x <= Products.array.size());
         int count = ConsoleInput.getData("Количество", "Количесвто не может быть меньше 1.", Integer::parseInt, x -> x > 0);
         items.add(new ReceiptItem(Products.array.get(number-1), count));

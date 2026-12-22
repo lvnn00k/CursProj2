@@ -6,7 +6,7 @@ import java.util.function.Predicate;
 import receipt.*;
 
 public abstract class BaseReport implements Printable {
-    protected  String reportText;
+    private  String reportText;
     @Override
     public String typeName()
     {

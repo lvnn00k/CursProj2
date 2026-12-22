@@ -7,8 +7,6 @@ import java.util.function.Function;
 public final class ConsoleInput {
     private static final Scanner scanner = new Scanner(System.in);
 
-    // private ConsoleInput() {}
-
     public static <T> T getData(String param,
                                 String err,
                                 Function<String, T> parser,
