@@ -58,7 +58,7 @@ void Receipt::ProductFromArray()
     {
         std::cout << "  " << i++ << ") " << item->GetName() << "\t" << item->GetPrice() << "\n";
     }
-    int number = ConsoleInput::GetData<int>("Укажите номер товара", "Такого товара не существует.", [products](int x) { return x > 0 and x < products.size()+1; });
+    int number = ConsoleInput::GetData<int>("Укажите номер товара", "Такого товара не существует.", [products](int x) { return x > 0 and x <= products.size()+1; });
     int count = ConsoleInput::GetData<int>("Количество", "Количесвто не может быть меньше 1.", [](int x) { return x > 0; }); 
     std::shared_ptr<Product> product = products[number - 1];
     auto newItem = std::make_unique<ReceiptItem>(product, count);
