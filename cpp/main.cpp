@@ -29,7 +29,7 @@ void ShiftSwitch(std::unique_ptr<Shift>& shift)
     do {
         std::cout << "1. Создать новый чек\n"; 
         std::cout << "2. X-отчет\n";
-        std::cout << "3. Напечать все документы смены\n";
+        std::cout << "3. Напечатать все документы смены\n";
         std::cout << "4. Вернуться к смене\n";
         std::cout << "Выберите пункт: ";
         std::cin >> input;
